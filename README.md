@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daylite
+
+A modern, full-stack calendar application built with Next.js and Sanity. Daylite is designed around clarity — clean architecture, intuitive event management, and a UI that stays out of your way while keeping everything you need within reach.
+
+---
+
+## Overview
+
+Daylite gives users a fluid, interactive interface for organizing their daily schedule. Events are created and updated through a polished modal experience, with all data persisted reliably through Sanity's content platform. The application is architected around Next.js's App Router, with a deliberate separation between server-side logic and client-side interactivity to keep performance sharp and the codebase maintainable.
+
+---
+
+## Features
+
+- **Interactive calendar view** — Navigate your schedule with a responsive, day-level interface built for speed and clarity.
+- **Full event lifecycle** — Create, view, and edit events through a thoughtfully designed modal with clean state handling.
+- **Server/Client separation** — Server Actions handle all data mutations; Client Components manage only what the user sees and touches.
+- **Sanity-powered backend** — A headless CMS that gives you a real content API, structured schemas, and a built-in studio without needing a separate backend.
+- **Styled with intention** — `styled-components` enables component-scoped styles that scale cleanly as the UI grows.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org/) — App Router |
+| Language | TypeScript |
+| Styling | [styled-components](https://styled-components.com/) |
+| Backend / CMS | [Sanity](https://www.sanity.io/) |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- **Node.js** — v18 or later recommended
+- A package manager: `npm`, `yarn`, `pnpm`, or `bun`
+- A [Sanity](https://www.sanity.io/) account and project
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/RishiBuilds/Daylite-calendar.git
+cd Daylite
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+# or
+yarn install
+pnpm install
+```
+
+### 3. Configure environment variables
+
+Copy the example env file and fill in your Sanity project credentials:
+
+```bash
+cp .env.example .env.local
+```
+
+Open `.env.local` and set the following:
+
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+NEXT_PUBLIC_SANITY_DATASET=production
+SANITY_API_TOKEN=your_api_token
+```
+
+You can find your project ID and dataset in the [Sanity Manage](https://manage.sanity.io/) dashboard. The API token should have write access if you intend to create or update events.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app. The Sanity Studio is available at [http://localhost:3000/studio](http://localhost:3000/studio).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+├── app/                  # Next.js App Router — pages, layouts, and Server Actions
+│   └── studio/           # Embedded Sanity Studio
+└── components/           # Shared UI components (Client and Server)
+```
 
-To learn more about Next.js, take a look at the following resources:
+Server Actions in `src/app` handle all reads and writes to Sanity. Client Components in `src/components` are responsible for rendering and user interaction only — no direct data fetching.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is private and intended for internal use only. Redistribution or use outside the organization is not permitted without explicit written approval.
